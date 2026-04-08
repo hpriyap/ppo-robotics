@@ -1,0 +1,20 @@
+# ── environment ───────────────────────────────────────────────────────────────
+env_id:      "LunarLander-v3"    # change to your env
+continuous:  false               # false = discrete (LunarLander), true = continuous (Pendulum)
+seed:        42
+
+# ── PPO hyperparameters ───────────────────────────────────────────────────────
+lr:           3.0e-4
+clip_eps:     0.2
+ppo_epochs:   10
+gamma:        0.99
+lam:          0.95               # GAE lambda
+rollout_steps: 2048              # steps collected before each update
+batch_size:   64
+max_timesteps: 500000
+
+# ── paths ─────────────────────────────────────────────────────────────────────
+results_dir:     "results/"
+checkpoint_dir:  "results/checkpoints"
+resume_from:     null            # set to a .pt path to resume training
+save_every:      50000           # save checkpoint every N timesteps
